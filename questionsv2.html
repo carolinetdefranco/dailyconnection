@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Connection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #f5f1eb, #eae3d9);
+      color: #4b3f35;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fffaf5;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #3e3228;
+    }
+
+    .question {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+
+    .question.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button {
+      background: #c8b6a6;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 14px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #b39b87;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #9a8f85;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Daily Connection</h1>
+    <div id="question" class="question"></div>
+    <button onclick="newQuestion()">New Question</button>
+    <div class="footer">for you & your person</div>
+  </div>
+
+  <script>
+    const questions = [
+      "When was the last time you felt really close to me, what were we doing?",
+      "Is there something you need from me that you're not getting?",
+      "Is there a moment you knew you were in love with me? When was it?",
+      "When am I the most attractive to you?",
+      "What’s something you can’t wait to do with me in the future?",
+
+      "What’s something small I do that makes you feel loved?",
+      "When do you feel the most emotionally safe with me?",
+      "Is there something you’ve been wanting to open up about but haven’t yet?",
+      "What does feeling understood look like to you?",
+      "When was the last time I surprised you in a good way?",
+      "What’s something about you that you wish I understood better?",
+      "Do you feel like you can fully be yourself with me? Why or why not?",
+      "What kind of reassurance do you need most from me?",
+      "When do you feel the most proud of us?",
+      "What’s one thing we do really well as a couple?",
+
+      "What’s something you’re currently working on emotionally?",
+      "What’s a fear you have about relationships?",
+      "How do you usually handle conflict, and how can I support you better?",
+      "Is there something from your past that shaped how you love?",
+      "What’s something you’re afraid to lose?",
+      "When do you feel the most insecure?",
+      "What helps you feel reassured when you're overthinking?",
+      "How can I better support you on hard days?",
+      "What’s something you’re still healing from?",
+      "Do you think we’ve changed each other? How?",
+
+      "What’s your favorite memory of us so far?",
+      "When do you feel the most loved by me?",
+      "What’s something romantic you’ve always wanted to do together?",
+      "What song reminds you of me?",
+      "When did you first start liking me?",
+      "What’s something you miss about me when we’re apart?",
+      "What’s your favorite thing about how I show love?",
+      "When do you feel closest to me even when we’re far apart?",
+      "What’s one thing I do that instantly makes you smile?",
+      "What would your perfect day with me look like?",
+
+      "If we switched lives for a day, what would surprise you most?",
+      "What’s a random thing that reminds you of me?",
+      "If we were in a movie, what kind would it be?",
+      "What would our dream vacation look like?",
+      "What’s something silly we’ve done together that you love?",
+      "If we had a couple nickname, what would it be?",
+      "What’s one inside joke you never want us to lose?",
+      "If we lived together, what would we argue about most?",
+      "What would our dream home look like?",
+      "If we had a pet, what would we name it?",
+
+      "What do you find most physically attractive about me?",
+      "When do you feel the most attracted to me?",
+      "What’s something I do that you find irresistible?",
+      "What outfit of mine do you love most?",
+      "When did you first feel a spark between us?",
+      "What kind of physical affection do you miss most?",
+      "What’s something subtle I do that turns you on?",
+      "When do I seem the most confident to you?",
+      "What’s your favorite memory of us being physically close?",
+      "What’s something you want more of in our physical connection?",
+
+      "What do you think makes a relationship truly last?",
+      "Do you think people can change?",
+      "What does home mean to you?",
+      "What do you think love should feel like long-term?",
+      "Do you believe timing matters in relationships?",
+      "What does commitment mean to you?",
+      "What’s more important: stability or excitement?",
+      "How do you define emotional intimacy?",
+      "What role does trust play for you?",
+      "Do you think love should feel easy or take work?",
+
+      "Where do you see us in a year?",
+      "What are you most excited for in our future?",
+      "What kind of life do you want to build together?",
+      "What traditions would you want us to have?",
+      "What does a healthy relationship look like long-term?",
+      "How do you imagine closing the distance between us?",
+      "What’s something you want us to accomplish together?",
+      "What values do you want us to share?",
+      "What kind of partner do you want to be?",
+      "What kind of partner do you want me to be?",
+
+      "What’s something about me you admire?",
+      "When have I made you feel really supported?",
+      "What’s something I’ve done that meant a lot to you?",
+      "What do you think I do better than most people?",
+      "What are you most grateful for in our relationship?",
+      "When do you feel like we’re the strongest?",
+      "What’s something I’ve taught you?",
+      "What’s something you’ve learned from loving me?",
+      "What’s something you never want to take for granted?",
+      "What makes our relationship unique?",
+
+      "Is there anything you wish we did more of?",
+      "Is there anything you wish we did less of?",
+      "What’s something that’s been on your mind about us?",
+      "When do you feel disconnected from me?",
+      "What’s something we could improve together?",
+      "Do you feel like we communicate well?",
+      "What’s one habit we should build?",
+      "What’s something you’ve been hesitant to say?",
+      "How can we be better at resolving conflict?",
+
+      "What does loving me mean to you?",
+      "What’s something you’ve never told me but want to?",
+      "When do you feel the most emotionally exposed with me?",
+      "What scares you about loving someone deeply?",
+      "What would you want us to remember about this phase?"
+    ];
+
+    function newQuestion() {
+      const q = document.getElementById("question");
+      q.classList.remove("show");
+
+      setTimeout(() => {
+        const random = Math.floor(Math.random() * questions.length);
+        q.textContent = questions[random];
+        q.classList.add("show");
+      }, 150);
+    }
+
+    // Load first question
+    newQuestion();
+  </script>
+</body>
+</html>
